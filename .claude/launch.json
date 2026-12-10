@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "api",
+      "runtimeExecutable": "C:/Projects/samay-rekha/.venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "uvicorn", "samay.api.main:app", "--app-dir", "C:/Projects/samay-rekha/backend", "--host", "127.0.0.1", "--port", "8000"],
+      "port": 8000
+    },
+    {
+      "name": "ui",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "C:/Projects/samay-rekha/frontend", "run", "dev"],
+      "port": 3000
+    }
+  ]
+}

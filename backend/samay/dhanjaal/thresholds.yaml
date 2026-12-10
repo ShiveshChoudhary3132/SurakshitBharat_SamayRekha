@@ -1,0 +1,39 @@
+# Dhan-Jaal detection thresholds. Every detection is a lead for review (REVIEW), never a conclusion.
+# Times are compared at the conservative end of each event's interval: a rule fires only if it
+# holds for every reading of the timestamps that the error bars allow.
+
+pass_through:            # DJ-001: money in, (most of) it straight out again
+  window_s: 240          # out.upper - in.lower < 4 min
+  min_ratio: 0.90        # amount_out / amount_in > 0.90
+
+fan_in:                  # DJ-002: many distinct accounts paying into one
+  window_h: 24
+  min_counterparties: 3
+
+fan_out:                 # DJ-003: one account paying out to many distinct accounts
+  window_h: 24
+  min_counterparties: 3
+
+structuring:             # DJ-004: repeated amounts just under a reporting threshold
+  threshold_inr: 50000
+  band: 0.90             # amounts in [band * threshold, threshold)
+  window_h: 24
+  min_count: 3
+
+circularity:             # DJ-005: money returns to an account it left, in time order
+  max_hops: 5
+  window_h: 72
+
+name_match:              # account resolution: same bank code + last-4, and names must agree
+  min_token_overlap: 0.5 # Jaccard on name tokens, or one name a prefix of the other (truncation)
+
+scatter_gather:          # DJ-006: one account pays several, and those pay one common account on
+  window_h: 72           # within window_h of the first payment, each forwarding after it received
+  min_intermediaries: 3
+  min_forward_ratio: 0.5 # each intermediary forwards at least this share of what it received
+
+gather_scatter:          # DJ-007: one account receives from many, then pays out to many (Altman et al. 2023)
+  window_h: 24           # every payment out after the first payment in, all within window_h
+  min_in: 3
+  min_out: 3
+  min_ratio: 0.5         # paid out at least this share of what came in over the window

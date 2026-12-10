@@ -1,0 +1,25 @@
+# Render blueprint for the analysis backend (New > Blueprint, point it at this repository).
+# The frontend goes on Vercel; see "Hosting" in README.md.
+services:
+  - type: web
+    name: samay-rekha-api
+    runtime: docker
+    dockerfilePath: backend/Dockerfile
+    dockerContext: .
+    plan: free            # free instances sleep when idle; the first request then takes ~1 minute
+    healthCheckPath: /api/health
+    envVars:
+      - key: SR_CORS_ORIGINS        # your Vercel URL(s), comma separated, no trailing slash
+        value: https://samay-rekha.vercel.app
+      - key: SR_SEED_DEMO           # read the demo folder on start, so the site opens on it
+        value: "1"
+      - key: SR_DEMO_READONLY       # the demo is shared by every visitor: no reviews or reloads on it
+        value: "1"
+      - key: SR_DEMO_TAMPER
+        value: "0"
+      - key: SR_UPLOAD_MAX_MB
+        value: "100"
+      - key: SR_UPLOAD_MAX_FILES
+        value: "2000"
+      - key: SR_UPLOAD_TTL_H        # uploads are deleted after this many hours
+        value: "24"

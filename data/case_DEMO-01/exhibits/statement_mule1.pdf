@@ -1,0 +1,57 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Title (Statement NGCB 7310) /Producer (Synthetic statement generator 1.0) /CreationDate (D:20261109100000+05'30') >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Contents 6 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 1535 >>
+stream
+BT
+/F1 7.5 Tf
+10 TL
+28 560 Td
+(NORTHGATE CO-OPERATIVE BANK LTD.   \(synthetic exhibit, fictional bank\)) Tj T*
+(Customer: SHREE GANESH TRADERS \(Current A/c\)) Tj T*
+(A/c 770019027310   Branch IFSC NGCB0001093) Tj T*
+(Statement from 06 Nov 2026 to 08 Nov 2026 | Time zone: UTC+05:30) Tj T*
+(Opening Balance  1,02,310.00) Tj T*
+() Tj T*
+(Txn Date-Time        Description                                         Withdrawal\(Dr\)   Deposit\(Cr\)      Balance         UTR/Ref) Tj T*
+(2026-11-07 09:40:22  BY UPI CR S PILLAI ORBK ..6602                      -                75,000.00        1,77,310.00     631109402236) Tj T*
+(2026-11-07 10:07:43  BY UPI CR ARJUN MEHRA CUBK ..4821                   -                50,000.00        2,27,310.00     631104582217) Tj T*
+(2026-11-07 10:11:28  TO IMPS DR R KULKARNI ENTERPRISES DPBK ..0963       47,000.00        -                1,80,310.00     631110113390) Tj T*
+(2026-11-07 11:32:00  BY UPI CR V NAIR PLMB ..9154                        -                1,20,000.00      3,00,310.00     631111315840) Tj T*
+(2026-11-07 12:57:40  BY UPI CR ARJUN MEHRA CUBK ..4821                   -                2,50,000.00      5,50,310.00     631112907764) Tj T*
+(2026-11-07 13:01:30  TO IMPS DR R KULKARNI ENTERPRISES DPBK ..0963       2,35,000.00      -                3,15,310.00     631113012855) Tj T*
+(2026-11-07 17:30:05  BY UPI CR M TRADERS KVRB ..4418                     -                20,000.00        3,35,310.00     631117302290) Tj T*
+() Tj T*
+(Closing Balance  3,35,310.00) Tj T*
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000189 00000 n 
+0000000325 00000 n 
+0000000451 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R /Info 4 0 R >>
+startxref
+2038
+%%EOF

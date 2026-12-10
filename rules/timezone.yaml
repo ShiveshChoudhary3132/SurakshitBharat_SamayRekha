@@ -1,0 +1,14 @@
+# Daylight saving: a local time the declared zone never showed.
+family: timezone
+rules:
+  - id: TZ-001
+    check: dst_nonexistent
+    status: REVIEW
+    severity: medium
+    confidence: 0.7
+    title: "Time {raw} does not exist in {zone}"
+    detail: >
+      {loc} reads {raw}, but that zone moved its clocks forward over this time, so a device
+      following the zone could not have shown it. Either the device clock was not following the
+      zone (set manually, or set to a zone without daylight saving), or the declared zone is wrong.
+      Both neighbouring readings are kept in the interval; confirm the device's zone setting.

@@ -1,0 +1,52 @@
+# Wording common in Indian cyber-fraud scripts. Each pattern is a case-insensitive regular expression
+# matched against message text; \b marks a word boundary. Edit freely: a match is a lead for a
+# reviewer, never proof. Add a category by adding a block with a label and patterns.
+kyc_pressure:
+  label: KYC or account-block pressure
+  patterns:
+    - '\bkyc\b'
+    - '\b(update|link) (your )?(pan|aadhaa?r)\b'
+    - '\baccount (will be |is |has been )?(blocked|suspended|frozen|deactivated)\b'
+otp_request:
+  label: asking for an OTP or code
+  patterns:
+    - '\botp\b'
+    - '\b(share|send|tell) (me )?(the )?(code|pin)\b'
+    - '\bverification code\b'
+remote_access:
+  label: remote-access app
+  patterns:
+    - '\b(anydesk|teamviewer|quicksupport|rustdesk|airdroid)\b'
+    - '\bscreen ?shar(e|ing)\b'
+guaranteed_returns:
+  label: promised returns or bonus
+  patterns:
+    - '\b\d+(\.\d+)? ?% (in|within) \d+ (days?|weeks?|months?)\b'
+    - '\bguaranteed (returns?|profits?|income)\b'
+    - '\bdouble (your|the) (money|investment)\b'
+    - '\bbonus (plan|window|offer)\b'
+    - '\blimited (slots?|seats?|period)\b'
+    - '\btoday only\b'
+regulator_claim:
+  label: claims of regulator approval
+  patterns:
+    - '\b(sebi|rbi|irdai)\b.{0,20}\b(registered|approved|certificate|licen[cs]ed?)\b'
+    - '\b(registered|approved) (with|by) (sebi|rbi|irdai)\b'
+payment_steer:
+  label: steering payment to an account
+  patterns:
+    - '\bescrow account\b'
+    - '\btransfer (it |the money |the amount )?to (our|this|my|the following) (account|a/?c)\b'
+    - '\b(processing|registration|clearance|release|tax) (fee|fees|charges?)\b'
+digital_arrest:
+  label: police or agency impersonation ("digital arrest")
+  patterns:
+    - '\bdigital arrest\b'
+    - '\b(cbi|ed|ncb|narcotics|customs) (officer|department|case|notice)\b'
+    - '\bparcel (was |has been )?(seized|intercepted|contains)\b'
+    - '\bmoney laundering case\b'
+prize:
+  label: lottery or prize
+  patterns:
+    - '\b(lottery|lucky draw|prize money|kbc)\b'
+    - '\byou (have )?won\b'

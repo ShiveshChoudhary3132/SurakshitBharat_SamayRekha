@@ -1,0 +1,22 @@
+# Metadata inconsistency across exhibits.
+family: metadata
+rules:
+  - id: META-001
+    check: listing_hash_mismatch
+    status: CONFLICT
+    severity: high
+    confidence: 0.95
+    title: "Supplied {file} does not match the handset extraction's hash"
+    detail: >
+      The extraction listing ({loc}) records SHA-256 {listed}…, but the supplied file hashes to
+      {actual}…. The file was changed, or a different file was supplied under that name.
+
+  - id: META-002
+    check: attachment_not_supplied
+    status: INSUFFICIENT_DATA
+    severity: low
+    confidence: 1.0
+    title: "WhatsApp attachment {attachment} was not supplied"
+    detail: >
+      {actor} sent {attachment} at {loc} ({raw}), but no file with that name is in the evidence
+      folder, so it cannot be examined or used as a clock anchor.

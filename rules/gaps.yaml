@@ -1,0 +1,32 @@
+# Silent gaps: records that should exist but do not.
+family: gaps
+rules:
+  - id: GAP-001
+    check: counterpart_missing
+    params:
+      reference_extractor: telco_cdr_csv
+      local_extractor: handset_calllog_csv
+      anchor_rule: calllog_cdr
+      min_duration_s: 1
+    status: REVIEW
+    severity: medium
+    confidence: 0.7
+    title: "Connected call in telco CDR is missing from the handset call log"
+    detail: >
+      {loc} records a {call_type} call with {other} lasting {duration_s} s. No handset call-log
+      row matches it (same number, duration within ±2 s). The entry may have been deleted, or
+      the handset log may have been cleared or rotated. Not a conclusion of deletion by itself.
+
+  - id: GAP-002
+    check: activity_gap
+    params:
+      device: dvr
+      kinds: [DVR_MOTION]
+      max_gap_minutes: 180
+    status: REVIEW
+    severity: low
+    confidence: 0.5
+    title: "No DVR motion recorded for at least {min_gap_min} minutes"
+    detail: >
+      Between {a_loc} ({a_raw}) and {b_loc} ({b_raw}) the recorder logged no motion for at
+      least {min_gap_min} min. May be a quiet period, or a power / recording gap.

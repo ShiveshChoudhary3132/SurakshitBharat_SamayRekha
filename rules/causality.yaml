@@ -1,0 +1,18 @@
+# Causal inversion: an answer cannot precede the message it answers.
+family: causality
+rules:
+  - id: CAUS-001
+    check: reply_before_message
+    params:
+      extractors: [whatsapp_txt]
+    status: CONFLICT
+    severity: high
+    confidence: 0.9
+    title: "Reply timestamped before the message it answers"
+    detail: >
+      {b_actor} at {b_loc} ("{b_text}", stamped {b_raw}) is the next turn after
+      {a_actor} at {a_loc} ("{a_text}", stamped {a_raw}), yet even at the edges of both
+      uncertainty intervals it is at least {min_gap_s} s earlier. Both lines come from the same
+      export and the same device clock, so clock error cannot explain it. Possible causes:
+      edited or re-ordered export, merged exports, or the line does not answer the one above it.
+      Verify against the original handset database.

@@ -1,0 +1,14 @@
+# Out-of-custody window: activity recorded by a device after it was seized.
+family: custody
+rules:
+  - id: CUST-001
+    check: after_seizure
+    status: REVIEW
+    severity: high
+    confidence: 0.8
+    title: "{count} event(s) on '{device}' after its recorded seizure"
+    detail: >
+      Seizure recorded at {seized_at} (custody ledger entry #{ledger_entry}). The first event
+      entirely after that time is {first_loc} ({first_raw}). Could be use of the device while in
+      custody, an automatic process (sync, alarm), or a wrong seizure time. Verify with the
+      seizure memo and the examiner's handling log.

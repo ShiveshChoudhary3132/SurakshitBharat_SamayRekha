@@ -1,0 +1,13 @@
+# Untested on this machine (Docker not installed yet). Local demo: scripts/dev.ps1
+# Both ports are published on 127.0.0.1 only. The API has no authentication, and the UI proxies
+# every /api/* call to it, so either port on 0.0.0.0 would let anyone on the network read the
+# evidence and write to the custody ledger. The UI reaches the API over the compose network.
+services:
+  api:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    ports: ["127.0.0.1:8000:8000"]
+  ui:
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    environment: { SR_BACKEND_URL: "http://api:8000" }
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [api]

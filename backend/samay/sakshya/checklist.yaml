@@ -1,0 +1,58 @@
+# Section 63 BSA 2023 admissibility checklist, evaluated per exhibit.
+#
+# Each item cites the clause it relates to. The mapping of items to clauses is this tool's
+# reading, written for a qualified signatory to check against the official Gazette text;
+# it is not a legal opinion. Results are PASS / FAIL / CANNOT-DETERMINE. An item the tool
+# cannot establish from the evidence folder is CANNOT-DETERMINE, never PASS.
+#
+# `check` names the evaluator in checklist.py. `fixed` items always return CANNOT-DETERMINE
+# with the given basis: they are facts only a person can state.
+#
+# 0.2.0: s.63(4)(c) is the limb that requires the certificate to deal with the s.63(2)
+# conditions, and it is there that signature by the person in charge AND an expert is required
+# (Schedule Part A and Part B). Each matter is stated "to the best of the knowledge and belief"
+# of the signer, and a certificate accompanies the record each time it is submitted.
+
+version: "0.2.0"
+act: "Bharatiya Sakshya Adhiniyam, 2023 (BSA), Section 63 and the Schedule"
+
+items:
+  - id: S63-HASH
+    clause: "s.63(4)(a); Schedule Part A and Part B (hash value and algorithm)"
+    label: "Record identified by its hash value, with the algorithm stated"
+    check: hash_matches
+
+  - id: S63-CUSTODY
+    clause: "Schedule (hash report enclosed with the certificate)"
+    label: "Hash registered in the custody ledger before analysis; ledger chain intact"
+    check: ledger_registered
+
+  - id: S63-DEVICE
+    clause: "s.63(4)(b) (device of a kind in s.63(3)(a)-(e)); Schedule device fields"
+    label: "Particulars of the device that produced the record (make, model, serial, IMEI)"
+    check: device_particulars
+
+  - id: S63-MANNER
+    clause: "s.63(4)(a)"
+    label: "Manner in which the record was produced (how it was extracted from the device)"
+    check: manner_of_production
+
+  - id: S63-REGULAR-USE
+    clause: "s.63(4)(c) read with s.63(2)(a) and (b)"
+    label: "Device regularly used, and information regularly fed in, in the ordinary course of activities"
+    fixed: "A fact only the person in lawful control of the device can state. Left for the signatory."
+
+  - id: S63-CLOCK
+    clause: "s.63(4)(c) read with s.63(2)(c)"
+    label: "Timestamps traceable to a reference clock (any clock fault measured and corrected)"
+    check: clock_traceable
+
+  - id: S63-INTEGRITY
+    clause: "s.63(4)(c) read with s.63(2)(d)"
+    label: "Record reproduces the information as fed in: no unresolved integrity conflict"
+    check: integrity
+
+  - id: S63-SIGNATORY
+    clause: "s.63(4)(c); Schedule Part A (party) and Part B (expert)"
+    label: "Certificate signed by the person in charge of the device and by an expert, to the best of their knowledge and belief"
+    fixed: "Left blank. The draft certificate is for a qualified signatory to complete and sign."

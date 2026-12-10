@@ -1,0 +1,1388 @@
+{
+  "case_id": "SBIC/2026/DEMO-01",
+  "seed": 20261207,
+  "synthetic": true,
+  "control": false,
+  "devices": {
+    "handset": {
+      "true_offset_ms": 190000
+    },
+    "camera": {
+      "true_offset_ms": 190000,
+      "note": "same phone, same RTC as handset"
+    },
+    "dvr": {
+      "true_offset_ms": -862000
+    },
+    "telco_A": {
+      "true_offset_ms": 0,
+      "trusted": true
+    },
+    "bank_CUBK": {
+      "true_offset_ms": 0,
+      "trusted": true
+    },
+    "bank_NGCB": {
+      "true_offset_ms": 0,
+      "trusted": true
+    },
+    "bank_DPBK": {
+      "true_offset_ms": 0,
+      "trusted": true
+    }
+  },
+  "undeclared_timezone_exhibits": [
+    "WA_chat_export.txt",
+    "DVR_events.log"
+  ],
+  "seizure": {
+    "exhibit": "seizure_memo.pdf",
+    "seized_at_ist": "09-11-2026 11:30",
+    "imei_true": [
+      "359174062188438",
+      "359174062188511"
+    ],
+    "imei_written": [
+      "359174062818438",
+      "359174062188511"
+    ],
+    "devanagari_font": true,
+    "imei_transposed": [
+      {
+        "field": "IMEI 1",
+        "written": "359174062818438",
+        "true": "359174062188438",
+        "swapped_positions": [
+          10,
+          11
+        ]
+      }
+    ]
+  },
+  "planted_conflicts": [
+    {
+      "rule": "causal_inversion",
+      "rule_id": "CAUS-001",
+      "message_row": 31,
+      "reply_row": 32,
+      "exhibit": "WA_chat_export.txt"
+    },
+    {
+      "rule": "cdr_call_missing_from_handset",
+      "rule_id": "GAP-001",
+      "cdr_row": 13,
+      "exhibit": "cdr_operator_A.csv"
+    }
+  ],
+  "pramaan": {
+    "agreement.pdf": {
+      "expected": "Anomalous",
+      "planted": "incremental update after signature: page text + DocInfo changed; XMP still shows the signing date and producer"
+    },
+    "WA_media/agreement.pdf": {
+      "expected": "Consistent"
+    },
+    "IMG_0407.jpg": {
+      "expected": "REVIEW",
+      "planted": "EXIF stripped, camera tables kept"
+    },
+    "IMG_0408.jpg": {
+      "expected": "REVIEW",
+      "planted": "WhatsApp re-encode: the false alarm",
+      "is_false_alarm": true
+    },
+    "IMG_0401.jpg": {
+      "expected": "Consistent"
+    },
+    "IMG_0402.jpg": {
+      "expected": "Consistent"
+    },
+    "IMG_0403.jpg": {
+      "expected": "Consistent"
+    },
+    "IMG_0404.jpg": {
+      "expected": "Consistent"
+    },
+    "IMG_0405.jpg": {
+      "expected": "Consistent"
+    },
+    "IMG_0406.jpg": {
+      "expected": "Consistent"
+    },
+    "statement_victim.pdf": {
+      "expected": "INSUFFICIENT_DATA",
+      "planted": "unsigned statement: nothing to test against"
+    },
+    "statement_mule1.pdf": {
+      "expected": "INSUFFICIENT_DATA",
+      "planted": "unsigned statement: nothing to test against"
+    },
+    "statement_mule2.pdf": {
+      "expected": "INSUFFICIENT_DATA",
+      "planted": "unsigned statement: nothing to test against"
+    },
+    "seizure_memo.pdf": {
+      "expected": "INSUFFICIENT_DATA",
+      "planted": "scanned memo: no signature or earlier copy to test against"
+    }
+  },
+  "anchors": {
+    "calllog_cdr": [
+      {
+        "call_log_row": 2,
+        "cdr_row": 2,
+        "ambiguous": false
+      },
+      {
+        "call_log_row": 3,
+        "cdr_row": 3,
+        "ambiguous": false
+      },
+      {
+        "call_log_row": 4,
+        "cdr_row": 4,
+        "ambiguous": false
+      },
+      {
+        "call_log_row": 5,
+        "cdr_row": 5,
+        "ambiguous": true
+      },
+      {
+        "call_log_row": 6,
+        "cdr_row": 6,
+        "ambiguous": true
+      },
+      {
+        "call_log_row": 7,
+        "cdr_row": 7,
+        "ambiguous": false
+      },
+      {
+        "call_log_row": 8,
+        "cdr_row": 8,
+        "ambiguous": false
+      },
+      {
+        "call_log_row": 9,
+        "cdr_row": 9,
+        "ambiguous": false
+      },
+      {
+        "call_log_row": 10,
+        "cdr_row": 10,
+        "ambiguous": false
+      },
+      {
+        "call_log_row": 12,
+        "cdr_row": 11,
+        "ambiguous": false
+      },
+      {
+        "call_log_row": 13,
+        "cdr_row": 12,
+        "ambiguous": false
+      }
+    ],
+    "sms_statement": [
+      {
+        "sms_row": 2,
+        "statement": "statement_victim.pdf",
+        "locator": "page:1/table:1/row:1",
+        "delivery_delay_s": 2
+      },
+      {
+        "sms_row": 3,
+        "statement": "statement_victim.pdf",
+        "locator": "page:1/table:1/row:2",
+        "delivery_delay_s": 3
+      },
+      {
+        "sms_row": 4,
+        "statement": "statement_victim.pdf",
+        "locator": "page:1/table:1/row:3",
+        "delivery_delay_s": 1
+      },
+      {
+        "sms_row": 5,
+        "statement": "statement_victim.pdf",
+        "locator": "page:1/table:1/row:4",
+        "delivery_delay_s": 3
+      },
+      {
+        "sms_row": 6,
+        "statement": "statement_victim.pdf",
+        "locator": "page:2/table:1/row:1",
+        "delivery_delay_s": 1
+      },
+      {
+        "sms_row": 8,
+        "statement": "statement_victim.pdf",
+        "locator": "page:2/table:1/row:2",
+        "delivery_delay_s": 3
+      },
+      {
+        "sms_row": 10,
+        "statement": "statement_victim.pdf",
+        "locator": "page:2/table:1/row:3",
+        "delivery_delay_s": 1
+      }
+    ],
+    "note": "pairs flagged ambiguous are genuine but must be refused by the matcher (two calls to the same number with durations within ±2 s)"
+  },
+  "calls": [
+    {
+      "true_ist": "2026-11-07T09:08:31+05:30",
+      "dir": "IN",
+      "dur": 412,
+      "note": null,
+      "call_log_row": 2,
+      "cdr_row": 2
+    },
+    {
+      "true_ist": "2026-11-07T09:57:12+05:30",
+      "dir": "OUT",
+      "dur": 186,
+      "note": null,
+      "call_log_row": 3,
+      "cdr_row": 3
+    },
+    {
+      "true_ist": "2026-11-07T10:19:48+05:30",
+      "dir": "IN",
+      "dur": 95,
+      "note": null,
+      "call_log_row": 4,
+      "cdr_row": 4
+    },
+    {
+      "true_ist": "2026-11-07T11:02:06+05:30",
+      "dir": "OUT",
+      "dur": 64,
+      "note": "ambiguous_dup_duration",
+      "call_log_row": 5,
+      "cdr_row": 5
+    },
+    {
+      "true_ist": "2026-11-07T11:47:55+05:30",
+      "dir": "OUT",
+      "dur": 65,
+      "note": "ambiguous_dup_duration",
+      "call_log_row": 6,
+      "cdr_row": 6
+    },
+    {
+      "true_ist": "2026-11-07T12:40:17+05:30",
+      "dir": "IN",
+      "dur": 233,
+      "note": null,
+      "call_log_row": 7,
+      "cdr_row": 7
+    },
+    {
+      "true_ist": "2026-11-07T13:14:44+05:30",
+      "dir": "OUT",
+      "dur": 51,
+      "note": null,
+      "call_log_row": 8,
+      "cdr_row": 8
+    },
+    {
+      "true_ist": "2026-11-07T14:29:03+05:30",
+      "dir": "IN",
+      "dur": 128,
+      "note": null,
+      "call_log_row": 9,
+      "cdr_row": 9
+    },
+    {
+      "true_ist": "2026-11-07T15:19:26+05:30",
+      "dir": "OUT",
+      "dur": 302,
+      "note": null,
+      "call_log_row": 10,
+      "cdr_row": 10
+    },
+    {
+      "true_ist": "2026-11-07T16:22:40+05:30",
+      "dir": "OUT",
+      "dur": 0,
+      "note": "missed / not connected",
+      "call_log_row": 11,
+      "cdr_row": null
+    },
+    {
+      "true_ist": "2026-11-07T17:05:09+05:30",
+      "dir": "OUT",
+      "dur": 17,
+      "note": null,
+      "call_log_row": 12,
+      "cdr_row": 11
+    },
+    {
+      "true_ist": "2026-11-07T18:10:58+05:30",
+      "dir": "OUT",
+      "dur": 22,
+      "note": null,
+      "call_log_row": 13,
+      "cdr_row": 12
+    },
+    {
+      "true_ist": "2026-11-07T19:33:20+05:30",
+      "dir": "IN",
+      "dur": 145,
+      "note": "deleted from handset log",
+      "call_log_row": null,
+      "cdr_row": 13
+    }
+  ],
+  "photos": [
+    {
+      "exhibit": "IMG_0401.jpg",
+      "true_ist": "2026-11-07T10:01:40+05:30",
+      "has_exif": true,
+      "encoder": "camera",
+      "dvr_corr": null,
+      "sent_over_whatsapp_by": null,
+      "device": "camera"
+    },
+    {
+      "exhibit": "IMG_0402.jpg",
+      "true_ist": "2026-11-07T15:38:52+05:30",
+      "has_exif": true,
+      "encoder": "camera",
+      "dvr_corr": "SR-CORR-0402",
+      "sent_over_whatsapp_by": "Arjun Mehra",
+      "device": "camera"
+    },
+    {
+      "exhibit": "IMG_0403.jpg",
+      "true_ist": "2026-11-07T15:39:40+05:30",
+      "has_exif": true,
+      "encoder": "camera",
+      "dvr_corr": "SR-CORR-0403",
+      "sent_over_whatsapp_by": "Arjun Mehra",
+      "device": "camera"
+    },
+    {
+      "exhibit": "IMG_0404.jpg",
+      "true_ist": "2026-11-07T15:41:05+05:30",
+      "has_exif": true,
+      "encoder": "camera",
+      "dvr_corr": "SR-CORR-0404",
+      "sent_over_whatsapp_by": null,
+      "device": "camera"
+    },
+    {
+      "exhibit": "IMG_0405.jpg",
+      "true_ist": "2026-11-07T15:44:18+05:30",
+      "has_exif": true,
+      "encoder": "camera",
+      "dvr_corr": "SR-CORR-0405",
+      "sent_over_whatsapp_by": "Arjun Mehra",
+      "device": "camera"
+    },
+    {
+      "exhibit": "IMG_0406.jpg",
+      "true_ist": "2026-11-07T16:10:12+05:30",
+      "has_exif": true,
+      "encoder": "camera",
+      "dvr_corr": null,
+      "sent_over_whatsapp_by": "Arjun Mehra",
+      "device": "camera"
+    },
+    {
+      "exhibit": "IMG_0407.jpg",
+      "true_ist": "2026-11-07T12:05:09+05:30",
+      "has_exif": false,
+      "encoder": "camera",
+      "dvr_corr": null,
+      "sent_over_whatsapp_by": null,
+      "device": "camera"
+    },
+    {
+      "exhibit": "IMG_0408.jpg",
+      "true_ist": "2026-11-07T11:18:30+05:30",
+      "has_exif": false,
+      "encoder": "whatsapp",
+      "dvr_corr": null,
+      "sent_over_whatsapp_by": "Neha (Wealth Desk)",
+      "device": "camera"
+    }
+  ],
+  "dhanjaal": {
+    "accounts": {
+      "victim": "CUBK:4821",
+      "mule1": "NGCB:7310",
+      "mule2": "DPBK:0963"
+    },
+    "pass_through": [
+      {
+        "statement": "statement_mule1.pdf",
+        "in": "page:1/table:1/row:2",
+        "out": "page:1/table:1/row:3",
+        "ratio": 0.94
+      },
+      {
+        "statement": "statement_mule1.pdf",
+        "in": "page:1/table:1/row:5",
+        "out": "page:1/table:1/row:6",
+        "ratio": 0.94
+      }
+    ],
+    "fan_in": [
+      "NGCB:7310"
+    ],
+    "fan_out": [
+      "DPBK:0963"
+    ],
+    "structuring": [
+      "DPBK:0963"
+    ],
+    "cycles": [
+      [
+        "NGCB:7310",
+        "DPBK:0963",
+        "KVRB:4418"
+      ]
+    ],
+    "unreliable_statements": [
+      "statement_victim.pdf"
+    ],
+    "reconcile_break": {
+      "statement": "statement_victim.pdf",
+      "at": "page:2/table:1/row:2"
+    }
+  },
+  "statements": {
+    "statement_victim.pdf": {
+      "rows": [
+        {
+          "tag": "salary",
+          "page": 1,
+          "table": 1,
+          "row": 1,
+          "dir": "CR",
+          "amount_paise": 10500000,
+          "true_ist": "2026-11-01T09:30:14+05:30",
+          "ref": "N306110457712",
+          "balance_defect": null
+        },
+        {
+          "tag": "power",
+          "page": 1,
+          "table": 1,
+          "row": 2,
+          "dir": "DR",
+          "amount_paise": 342000,
+          "true_ist": "2026-11-03T19:02:40+05:30",
+          "ref": "630319024411",
+          "balance_defect": null
+        },
+        {
+          "tag": "grocery",
+          "page": 1,
+          "table": 1,
+          "row": 3,
+          "dir": "DR",
+          "amount_paise": 218650,
+          "true_ist": "2026-11-05T18:44:05+05:30",
+          "ref": "630518440927",
+          "balance_defect": null
+        },
+        {
+          "tag": "atm",
+          "page": 1,
+          "table": 1,
+          "row": 4,
+          "dir": "DR",
+          "amount_paise": 1000000,
+          "true_ist": "2026-11-06T11:15:30+05:30",
+          "ref": "630611153318",
+          "balance_defect": null
+        },
+        {
+          "tag": "txn_1",
+          "page": 2,
+          "table": 1,
+          "row": 1,
+          "dir": "DR",
+          "amount_paise": 5000000,
+          "true_ist": "2026-11-07T10:07:41+05:30",
+          "ref": "631104582217",
+          "balance_defect": null
+        },
+        {
+          "tag": "txn_2",
+          "page": 2,
+          "table": 1,
+          "row": 2,
+          "dir": "DR",
+          "amount_paise": 25000000,
+          "true_ist": "2026-11-07T12:57:38+05:30",
+          "ref": "631112907764",
+          "balance_defect": {
+            "printed": "2,01,958.50",
+            "true_balance": "2,01,953.50"
+          }
+        },
+        {
+          "tag": "friend",
+          "page": 2,
+          "table": 1,
+          "row": 3,
+          "dir": "DR",
+          "amount_paise": 150000,
+          "true_ist": "2026-11-08T10:05:00+05:30",
+          "ref": "631210050018",
+          "balance_defect": null
+        }
+      ],
+      "reliable": false,
+      "device": "bank_CUBK"
+    },
+    "statement_mule1.pdf": {
+      "rows": [
+        {
+          "tag": "sp_in",
+          "page": 1,
+          "table": 1,
+          "row": 1,
+          "dir": "CR",
+          "amount_paise": 7500000,
+          "true_ist": "2026-11-07T09:40:22+05:30",
+          "ref": "631109402236"
+        },
+        {
+          "tag": "txn_1",
+          "page": 1,
+          "table": 1,
+          "row": 2,
+          "dir": "CR",
+          "amount_paise": 5000000,
+          "true_ist": "2026-11-07T10:07:43+05:30",
+          "ref": "631104582217"
+        },
+        {
+          "tag": "pass_1",
+          "page": 1,
+          "table": 1,
+          "row": 3,
+          "dir": "DR",
+          "amount_paise": 4700000,
+          "true_ist": "2026-11-07T10:11:28+05:30",
+          "ref": "631110113390"
+        },
+        {
+          "tag": "vn_in",
+          "page": 1,
+          "table": 1,
+          "row": 4,
+          "dir": "CR",
+          "amount_paise": 12000000,
+          "true_ist": "2026-11-07T11:32:00+05:30",
+          "ref": "631111315840"
+        },
+        {
+          "tag": "txn_2",
+          "page": 1,
+          "table": 1,
+          "row": 5,
+          "dir": "CR",
+          "amount_paise": 25000000,
+          "true_ist": "2026-11-07T12:57:40+05:30",
+          "ref": "631112907764"
+        },
+        {
+          "tag": "pass_2",
+          "page": 1,
+          "table": 1,
+          "row": 6,
+          "dir": "DR",
+          "amount_paise": 23500000,
+          "true_ist": "2026-11-07T13:01:30+05:30",
+          "ref": "631113012855"
+        },
+        {
+          "tag": "circle",
+          "page": 1,
+          "table": 1,
+          "row": 7,
+          "dir": "CR",
+          "amount_paise": 2000000,
+          "true_ist": "2026-11-07T17:30:05+05:30",
+          "ref": "631117302290"
+        }
+      ],
+      "reliable": true,
+      "device": "bank_NGCB"
+    },
+    "statement_mule2.pdf": {
+      "rows": [
+        {
+          "tag": "pass_1",
+          "page": 1,
+          "table": 1,
+          "row": 1,
+          "dir": "CR",
+          "amount_paise": 4700000,
+          "true_ist": "2026-11-07T10:11:30+05:30",
+          "ref": "631110113390"
+        },
+        {
+          "tag": "pass_2",
+          "page": 1,
+          "table": 1,
+          "row": 2,
+          "dir": "CR",
+          "amount_paise": 23500000,
+          "true_ist": "2026-11-07T13:01:32+05:30",
+          "ref": "631113012855"
+        },
+        {
+          "tag": "s_1",
+          "page": 1,
+          "table": 1,
+          "row": 3,
+          "dir": "DR",
+          "amount_paise": 4950000,
+          "true_ist": "2026-11-07T13:18:02+05:30",
+          "ref": "631113180671"
+        },
+        {
+          "tag": "s_2",
+          "page": 1,
+          "table": 1,
+          "row": 4,
+          "dir": "DR",
+          "amount_paise": 4900000,
+          "true_ist": "2026-11-07T13:22:47+05:30",
+          "ref": "631113224409"
+        },
+        {
+          "tag": "s_3",
+          "page": 1,
+          "table": 1,
+          "row": 5,
+          "dir": "DR",
+          "amount_paise": 4880000,
+          "true_ist": "2026-11-07T13:27:15+05:30",
+          "ref": "631113271185"
+        },
+        {
+          "tag": "s_4",
+          "page": 1,
+          "table": 1,
+          "row": 6,
+          "dir": "DR",
+          "amount_paise": 4990000,
+          "true_ist": "2026-11-07T13:33:40+05:30",
+          "ref": "631113335562"
+        }
+      ],
+      "reliable": true,
+      "device": "bank_DPBK"
+    }
+  },
+  "events": [
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 2,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 09:15",
+      "sender": "Neha (Wealth Desk)",
+      "tag": null,
+      "true_ist": "2026-11-07T09:12:14+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 3,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 09:16",
+      "sender": "Neha (Wealth Desk)",
+      "tag": null,
+      "true_ist": "2026-11-07T09:13:02+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 4,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 09:23",
+      "sender": "Arjun Mehra",
+      "tag": null,
+      "true_ist": "2026-11-07T09:20:41+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 5,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 09:25",
+      "sender": "Neha (Wealth Desk)",
+      "tag": null,
+      "true_ist": "2026-11-07T09:22:05+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 6,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 09:26",
+      "sender": "Neha (Wealth Desk)",
+      "tag": "attach_agreement",
+      "true_ist": "2026-11-07T09:22:50+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 7,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 09:44",
+      "sender": "Arjun Mehra",
+      "tag": null,
+      "true_ist": "2026-11-07T09:41:33+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 8,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 09:46",
+      "sender": "Arjun Mehra",
+      "tag": null,
+      "true_ist": "2026-11-07T09:42:53+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 9,
+      "rows": 4,
+      "raw_timestamp": "07/11/26, 09:46",
+      "sender": "Neha (Wealth Desk)",
+      "tag": "escrow_details",
+      "true_ist": "2026-11-07T09:43:10+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 13,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 10:05",
+      "sender": "Arjun Mehra",
+      "tag": null,
+      "true_ist": "2026-11-07T10:02:18+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 14,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 10:10",
+      "sender": "Arjun Mehra",
+      "tag": "sms_txn_1",
+      "true_ist": "2026-11-07T10:07:45+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 15,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 10:12",
+      "sender": "Neha (Wealth Desk)",
+      "tag": null,
+      "true_ist": "2026-11-07T10:09:03+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 16,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 10:14",
+      "sender": "Arjun Mehra",
+      "tag": null,
+      "true_ist": "2026-11-07T10:10:55+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 17,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 10:39",
+      "sender": "Arjun Mehra",
+      "tag": null,
+      "true_ist": "2026-11-07T10:36:10+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 18,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 10:41",
+      "sender": "Neha (Wealth Desk)",
+      "tag": null,
+      "true_ist": "2026-11-07T10:38:37+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 19,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 11:21",
+      "sender": "Neha (Wealth Desk)",
+      "tag": null,
+      "true_ist": "2026-11-07T11:18:02+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 20,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 11:21",
+      "sender": "Neha (Wealth Desk)",
+      "tag": "attach_IMG_0408.jpg",
+      "true_ist": "2026-11-07T11:18:30+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 21,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 11:37",
+      "sender": "Arjun Mehra",
+      "tag": null,
+      "true_ist": "2026-11-07T11:34:34+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 22,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 11:53",
+      "sender": "Arjun Mehra",
+      "tag": null,
+      "true_ist": "2026-11-07T11:50:06+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 23,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 12:18",
+      "sender": "Neha (Wealth Desk)",
+      "tag": null,
+      "true_ist": "2026-11-07T12:15:24+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 24,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 12:26",
+      "sender": "Arjun Mehra",
+      "tag": null,
+      "true_ist": "2026-11-07T12:23:07+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 25,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 12:28",
+      "sender": "Arjun Mehra",
+      "tag": null,
+      "true_ist": "2026-11-07T12:25:27+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 26,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 12:33",
+      "sender": "Neha (Wealth Desk)",
+      "tag": null,
+      "true_ist": "2026-11-07T12:30:00+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 27,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 12:54",
+      "sender": "Arjun Mehra",
+      "tag": null,
+      "true_ist": "2026-11-07T12:51:26+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 28,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 13:01",
+      "sender": "Arjun Mehra",
+      "tag": "sms_txn_2",
+      "true_ist": "2026-11-07T12:58:12+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 29,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 13:42",
+      "sender": "Neha (Wealth Desk)",
+      "tag": null,
+      "true_ist": "2026-11-07T13:39:18+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 30,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 14:22",
+      "sender": "Arjun Mehra",
+      "tag": null,
+      "true_ist": "2026-11-07T14:19:19+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 31,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 14:44",
+      "sender": "Neha (Wealth Desk)",
+      "tag": "kyc_question",
+      "true_ist": "2026-11-07T14:41:09+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 32,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 14:33",
+      "sender": "Arjun Mehra",
+      "tag": "kyc_reply",
+      "true_ist": "2026-11-07T14:52:37+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 33,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 15:08",
+      "sender": "Arjun Mehra",
+      "tag": null,
+      "true_ist": "2026-11-07T15:05:00+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 34,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 15:42",
+      "sender": "Arjun Mehra",
+      "tag": "attach_IMG_0402.jpg",
+      "true_ist": "2026-11-07T15:39:25+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 35,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 15:43",
+      "sender": "Arjun Mehra",
+      "tag": "attach_IMG_0403.jpg",
+      "true_ist": "2026-11-07T15:40:21+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 36,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 15:44",
+      "sender": "Arjun Mehra",
+      "tag": null,
+      "true_ist": "2026-11-07T15:41:00+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 37,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 15:47",
+      "sender": "Neha (Wealth Desk)",
+      "tag": null,
+      "true_ist": "2026-11-07T15:43:54+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 38,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 15:47",
+      "sender": "Arjun Mehra",
+      "tag": "attach_IMG_0405.jpg",
+      "true_ist": "2026-11-07T15:44:45+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 39,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 16:14",
+      "sender": "Arjun Mehra",
+      "tag": "attach_IMG_0406.jpg",
+      "true_ist": "2026-11-07T16:10:50+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 40,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 16:19",
+      "sender": "Arjun Mehra",
+      "tag": null,
+      "true_ist": "2026-11-07T16:16:25+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 41,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 16:23",
+      "sender": "Arjun Mehra",
+      "tag": null,
+      "true_ist": "2026-11-07T16:20:15+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 42,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 17:47",
+      "sender": "Neha (Wealth Desk)",
+      "tag": null,
+      "true_ist": "2026-11-07T17:44:42+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 43,
+      "rows": 1,
+      "raw_timestamp": "07/11/26, 18:05",
+      "sender": "Arjun Mehra",
+      "tag": null,
+      "true_ist": "2026-11-07T18:02:44+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "WA_chat_export.txt",
+      "row": 44,
+      "rows": 1,
+      "raw_timestamp": "08/11/26, 09:18",
+      "sender": "Arjun Mehra",
+      "tag": null,
+      "true_ist": "2026-11-08T09:15:30+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "DVR_events.log",
+      "row": 4,
+      "raw_timestamp": "2026-11-07 08:24:55",
+      "channel": "CH03",
+      "corr": null,
+      "true_ist": "2026-11-07T08:39:17+05:30",
+      "device": "dvr"
+    },
+    {
+      "exhibit": "DVR_events.log",
+      "row": 5,
+      "raw_timestamp": "2026-11-07 08:50:49",
+      "channel": "CH01",
+      "corr": null,
+      "true_ist": "2026-11-07T09:05:11+05:30",
+      "device": "dvr"
+    },
+    {
+      "exhibit": "DVR_events.log",
+      "row": 6,
+      "raw_timestamp": "2026-11-07 09:32:03",
+      "channel": "CH02",
+      "corr": null,
+      "true_ist": "2026-11-07T09:46:25+05:30",
+      "device": "dvr"
+    },
+    {
+      "exhibit": "DVR_events.log",
+      "row": 7,
+      "raw_timestamp": "2026-11-07 09:45:32",
+      "channel": "CH01",
+      "corr": null,
+      "true_ist": "2026-11-07T09:59:54+05:30",
+      "device": "dvr"
+    },
+    {
+      "exhibit": "DVR_events.log",
+      "row": 9,
+      "raw_timestamp": "2026-11-07 09:55:22",
+      "channel": "CH03",
+      "corr": null,
+      "true_ist": "2026-11-07T10:09:44+05:30",
+      "device": "dvr"
+    },
+    {
+      "exhibit": "DVR_events.log",
+      "row": 10,
+      "raw_timestamp": "2026-11-07 09:59:13",
+      "channel": "CH02",
+      "corr": null,
+      "true_ist": "2026-11-07T10:13:35+05:30",
+      "device": "dvr"
+    },
+    {
+      "exhibit": "DVR_events.log",
+      "row": 11,
+      "raw_timestamp": "2026-11-07 10:16:25",
+      "channel": "CH02",
+      "corr": null,
+      "true_ist": "2026-11-07T10:30:47+05:30",
+      "device": "dvr"
+    },
+    {
+      "exhibit": "DVR_events.log",
+      "row": 12,
+      "raw_timestamp": "2026-11-07 10:25:31",
+      "channel": "CH02",
+      "corr": null,
+      "true_ist": "2026-11-07T10:39:53+05:30",
+      "device": "dvr"
+    },
+    {
+      "exhibit": "DVR_events.log",
+      "row": 13,
+      "raw_timestamp": "2026-11-07 10:32:40",
+      "channel": "CH03",
+      "corr": null,
+      "true_ist": "2026-11-07T10:47:02+05:30",
+      "device": "dvr"
+    },
+    {
+      "exhibit": "DVR_events.log",
+      "row": 14,
+      "raw_timestamp": "2026-11-07 10:36:31",
+      "channel": "CH02",
+      "corr": null,
+      "true_ist": "2026-11-07T10:50:53+05:30",
+      "device": "dvr"
+    },
+    {
+      "exhibit": "DVR_events.log",
+      "row": 15,
+      "raw_timestamp": "2026-11-07 10:39:58",
+      "channel": "CH03",
+      "corr": null,
+      "true_ist": "2026-11-07T10:54:20+05:30",
+      "device": "dvr"
+    },
+    {
+      "exhibit": "DVR_events.log",
+      "row": 17,
+      "raw_timestamp": "2026-11-07 12:23:13",
+      "channel": "CH01",
+      "corr": null,
+      "true_ist": "2026-11-07T12:37:35+05:30",
+      "device": "dvr"
+    },
+    {
+      "exhibit": "DVR_events.log",
+      "row": 18,
+      "raw_timestamp": "2026-11-07 12:47:43",
+      "channel": "CH01",
+      "corr": null,
+      "true_ist": "2026-11-07T13:02:05+05:30",
+      "device": "dvr"
+    },
+    {
+      "exhibit": "DVR_events.log",
+      "row": 19,
+      "raw_timestamp": "2026-11-07 13:28:14",
+      "channel": "CH03",
+      "corr": null,
+      "true_ist": "2026-11-07T13:42:36+05:30",
+      "device": "dvr"
+    },
+    {
+      "exhibit": "DVR_events.log",
+      "row": 20,
+      "raw_timestamp": "2026-11-07 14:14:15",
+      "channel": "CH03",
+      "corr": null,
+      "true_ist": "2026-11-07T14:28:37+05:30",
+      "device": "dvr"
+    },
+    {
+      "exhibit": "DVR_events.log",
+      "row": 21,
+      "raw_timestamp": "2026-11-07 14:36:24",
+      "channel": "CH01",
+      "corr": null,
+      "true_ist": "2026-11-07T14:50:46+05:30",
+      "device": "dvr"
+    },
+    {
+      "exhibit": "DVR_events.log",
+      "row": 22,
+      "raw_timestamp": "2026-11-07 14:48:07",
+      "channel": "CH03",
+      "corr": null,
+      "true_ist": "2026-11-07T15:02:29+05:30",
+      "device": "dvr"
+    },
+    {
+      "exhibit": "DVR_events.log",
+      "row": 23,
+      "raw_timestamp": "2026-11-07 15:06:02",
+      "channel": "CH03",
+      "corr": null,
+      "true_ist": "2026-11-07T15:20:24+05:30",
+      "device": "dvr"
+    },
+    {
+      "exhibit": "DVR_events.log",
+      "row": 25,
+      "raw_timestamp": "2026-11-07 15:24:30",
+      "channel": "CH03",
+      "corr": "SR-CORR-0402",
+      "true_ist": "2026-11-07T15:38:52+05:30",
+      "device": "dvr"
+    },
+    {
+      "exhibit": "DVR_events.log",
+      "row": 26,
+      "raw_timestamp": "2026-11-07 15:25:18",
+      "channel": "CH03",
+      "corr": "SR-CORR-0403",
+      "true_ist": "2026-11-07T15:39:40+05:30",
+      "device": "dvr"
+    },
+    {
+      "exhibit": "DVR_events.log",
+      "row": 27,
+      "raw_timestamp": "2026-11-07 15:26:43",
+      "channel": "CH03",
+      "corr": "SR-CORR-0404",
+      "true_ist": "2026-11-07T15:41:05+05:30",
+      "device": "dvr"
+    },
+    {
+      "exhibit": "DVR_events.log",
+      "row": 28,
+      "raw_timestamp": "2026-11-07 15:29:56",
+      "channel": "CH01",
+      "corr": "SR-CORR-0405",
+      "true_ist": "2026-11-07T15:44:18+05:30",
+      "device": "dvr"
+    },
+    {
+      "exhibit": "DVR_events.log",
+      "row": 29,
+      "raw_timestamp": "2026-11-07 15:48:11",
+      "channel": "CH02",
+      "corr": null,
+      "true_ist": "2026-11-07T16:02:33+05:30",
+      "device": "dvr"
+    },
+    {
+      "exhibit": "DVR_events.log",
+      "row": 30,
+      "raw_timestamp": "2026-11-07 18:00:38",
+      "channel": "CH03",
+      "corr": null,
+      "true_ist": "2026-11-07T18:15:00+05:30",
+      "device": "dvr"
+    },
+    {
+      "exhibit": "DVR_events.log",
+      "row": 31,
+      "raw_timestamp": "2026-11-07 18:26:49",
+      "channel": "CH01",
+      "corr": null,
+      "true_ist": "2026-11-07T18:41:11+05:30",
+      "device": "dvr"
+    },
+    {
+      "exhibit": "DVR_events.log",
+      "row": 33,
+      "raw_timestamp": "2026-11-07 18:43:21",
+      "channel": "CH02",
+      "corr": null,
+      "true_ist": "2026-11-07T18:57:43+05:30",
+      "device": "dvr"
+    },
+    {
+      "exhibit": "DVR_events.log",
+      "row": 34,
+      "raw_timestamp": "2026-11-07 19:27:03",
+      "channel": "CH01",
+      "corr": null,
+      "true_ist": "2026-11-07T19:41:25+05:30",
+      "device": "dvr"
+    },
+    {
+      "exhibit": "handset_file_listing.csv",
+      "row": 2,
+      "file": "IMG_0401.jpg",
+      "true_ist": "2026-11-07T10:01:41+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "handset_file_listing.csv",
+      "row": 3,
+      "file": "IMG_0402.jpg",
+      "true_ist": "2026-11-07T15:38:53+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "handset_file_listing.csv",
+      "row": 4,
+      "file": "IMG_0403.jpg",
+      "true_ist": "2026-11-07T15:39:41+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "handset_file_listing.csv",
+      "row": 5,
+      "file": "IMG_0404.jpg",
+      "true_ist": "2026-11-07T15:41:06+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "handset_file_listing.csv",
+      "row": 6,
+      "file": "IMG_0405.jpg",
+      "true_ist": "2026-11-07T15:44:19+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "handset_file_listing.csv",
+      "row": 7,
+      "file": "IMG_0406.jpg",
+      "true_ist": "2026-11-07T16:10:13+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "handset_file_listing.csv",
+      "row": 8,
+      "file": "IMG_0407.jpg",
+      "true_ist": "2026-11-07T12:05:10+05:30",
+      "device": "handset"
+    },
+    {
+      "exhibit": "handset_file_listing.csv",
+      "row": 9,
+      "file": "IMG_0408.jpg",
+      "true_ist": "2026-11-07T11:18:36+05:30",
+      "device": "handset"
+    }
+  ]
+}

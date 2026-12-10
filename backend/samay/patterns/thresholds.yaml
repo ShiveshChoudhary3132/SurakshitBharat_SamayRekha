@@ -1,0 +1,50 @@
+# Pattern thresholds. Every pattern is a lead for a reviewer (REVIEW), never a conclusion.
+# Times of day are read in the case's local time below; the offset is stated in every finding.
+local_utc_offset_min: 330        # IST, UTC+05:30
+max_event_width_min: 20          # events whose corrected time is less certain than this are left
+                                 # out of time-of-day patterns (a wide interval has no "time of day")
+
+routine:                         # PAT-ROUTINE: the same activity at the same time of day on many days
+  window_min: 60                 # every counted event lies wholly inside one window this wide
+  min_days: 3                    # ... on at least this many different days
+  min_share: 0.6                 # ... and on at least this share of the days the activity happens at all
+
+silence:                         # PAT-SILENCE: a source goes quiet when it is usually busy
+  min_observed_days: 3           # need this much history to know what "usually" is
+  min_expected: 7                # expected events in the gap (Poisson P(0) = e^-7 < 0.1%)
+  min_gap_h: 2
+
+new_contact:                     # PAT-NEW-CONTACT: a party first seen late, then contacted a lot
+  min_history_days: 2            # first seen at least this long after the case's records start
+  window_h: 48
+  min_contacts: 8
+
+burst:                           # PAT-BURST: far more activity in an hour than that hour usually has
+  window_min: 60
+  min_events: 8
+  max_p: 0.001                   # Poisson tail probability against the source's own hourly rate
+  min_observed_days: 3
+
+sequence:                        # PAT-SEQUENCE: the same chain of steps, across sources, again and again
+  max_step_gap_min: 30           # each step starts within this long after the previous one ends
+  max_len: 3
+  min_occurrences: 2             # separate occurrences, none sharing an event
+  min_kinds: 2                   # a chain must cross at least two kinds of record (call, payment, ...)
+  max_p: 0.01                    # more repeats than chance would give (see sequences.py)
+  max_reported: 10
+
+short_lived:                     # PAT-SHORT-LIVED: a party active only briefly but heavily ("burner-like")
+  max_lifetime_h: 48
+  min_contacts: 6
+  min_case_span_h: 96            # only meaningful when the records cover much longer than that
+
+shared_contact:                  # PAT-SHARED-CONTACT: one party in touch with several separate people
+  min_parties: 2
+
+phrases:                         # PAT-PHRASE: wording from phrases.yaml; PAT-TEMPLATE: a message repeated
+  min_messages: 2                # per sender and category
+  template_min_words: 6
+  template_min_repeats: 3
+
+cross_case:                      # PAT-CROSS-CASE: identifiers also present in another case of this database.
+  enabled: true                  # Uploaded cases each have their own database, so they are never compared.

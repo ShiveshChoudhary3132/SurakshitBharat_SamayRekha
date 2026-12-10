@@ -1,0 +1,29 @@
+# Reference profiles for Pramaan-Check. Deterministic lookups only.
+#
+# In casework these come from a maintained reference set (known camera firmware tables,
+# encoder signatures). This prototype ships the profile of the FICTIONAL "Kestrel K7 Pro"
+# used by the synthetic case, plus generic encoder families. Tables are in natural
+# (row-major) order, as Pillow reports them.
+
+cameras:
+  - make: Kestrel
+    model: K7 Pro
+    app_markers: [APP0, APP1]        # segment order before DQT, as the firmware writes it
+    dimensions: [[1600, 1200], [1200, 1600]]
+    software_prefix: "K7PRO-FW"
+    qtables:
+      luma: [2, 2, 2, 3, 4, 7, 9, 11, 2, 2, 3, 3, 5, 10, 11, 10, 3, 2, 3, 4, 7, 10, 12, 10, 3, 3, 4, 5, 9, 16, 14, 11, 3, 4, 7, 10, 12, 20, 19, 14, 4, 6, 10, 12, 15, 19, 20, 17, 9, 12, 14, 16, 19, 22, 22, 18, 13, 17, 17, 18, 20, 18, 19, 18]
+      chroma: [3, 4, 5, 10, 22, 22, 22, 22, 4, 5, 6, 15, 22, 22, 22, 22, 5, 6, 12, 22, 22, 22, 22, 22, 10, 15, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22]
+
+# Encoder families recognised by their own fingerprint, independent of any camera claim.
+messaging_apps:
+  - name: WhatsApp
+    # WhatsApp re-encodes received images with libjpeg-standard (IJG) tables, drops EXIF and
+    # keeps only a JFIF APP0 segment, and downsizes the long edge.
+    ijg_quality: [60, 85]
+    app_markers: [APP0]
+    max_long_edge: 1600
+
+# Software names that indicate an editing application touched the file.
+editors: [Photoshop, Adobe, GIMP, Snapseed, Lightroom, PicsArt, Canva, Paint.NET, Pixlr,
+          Picasa, Photos, Affinity, Luminar, Fotor, Meitu, Remini, FaceApp, PhotoScape]

@@ -1,0 +1,13 @@
+#,Direction,Number,Name,Timestamp (device),Duration (s),Status
+1,Incoming,+91 55501 37731,Neha Wealth,07-11-2026 09:11:41,411,Answered
+2,Outgoing,+91 55501 37731,Neha Wealth,07-11-2026 10:00:22,186,Answered
+3,Incoming,+91 55501 37731,Neha Wealth,07-11-2026 10:22:58,95,Answered
+4,Outgoing,+91 55502 84410,,07-11-2026 11:05:16,63,Answered
+5,Outgoing,+91 55502 84410,,07-11-2026 11:51:05,64,Answered
+6,Incoming,+91 55501 37731,Neha Wealth,07-11-2026 12:43:27,233,Answered
+7,Outgoing,+91 55501 37731,Neha Wealth,07-11-2026 13:17:54,51,Answered
+8,Incoming,+91 55501 37731,Neha Wealth,07-11-2026 14:32:13,128,Answered
+9,Outgoing,+91 55501 37731,Neha Wealth,07-11-2026 15:22:36,303,Answered
+10,Outgoing,+91 55501 37731,Neha Wealth,07-11-2026 16:25:50,0,Not connected
+11,Outgoing,+91 55501 37731,Neha Wealth,07-11-2026 17:08:19,18,Answered
+12,Outgoing,+91 55501 37731,Neha Wealth,07-11-2026 18:14:08,23,Answered

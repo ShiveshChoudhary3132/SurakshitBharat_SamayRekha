@@ -1,0 +1,77 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Title (Statement CUBK 4821) /Producer (Synthetic statement generator 1.0) /CreationDate (D:20261109100000+05'30') >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Contents 6 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 1038 >>
+stream
+BT
+/F1 7.5 Tf
+10 TL
+28 560 Td
+(COASTAL UNION BANK  -  Statement of Account   \(synthetic exhibit, fictional bank\)) Tj T*
+(Account holder: ARJUN MEHRA) Tj T*
+(Account no: 301200454821    IFSC: CUBK0000412) Tj T*
+(Period: 01-11-2026 to 08-11-2026) Tj T*
+(All times IST \(UTC+05:30\)) Tj T*
+(Opening balance: 4,12,560.00) Tj T*
+() Tj T*
+(Date        Time      Narration                                               Ref No         Debit         Credit        Balance) Tj T*
+(01-11-2026  09:30:14  NEFT/CR/N306110457712/ORBIT SOFTLABS P/ORBK/XXXX0057    N306110457712  -             1,05,000.00   5,17,560.00) Tj T*
+(03-11-2026  19:02:40  BILLPAY/DR/630319024411/CITY POWER                      630319024411   3,420.00      -             5,14,140.00) Tj T*
+(05-11-2026  18:44:05  POS/DR/630518440927/FRESH MART                          630518440927   2,186.50      -             5,11,953.50) Tj T*
+(06-11-2026  11:15:30  ATM/DR/630611153318/ATM                                 630611153318   10,000.00     -             5,01,953.50) Tj T*
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Contents 8 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 728 >>
+stream
+BT
+/F1 7.5 Tf
+10 TL
+28 560 Td
+(COASTAL UNION BANK  -  Statement of Account  \(contd.\)) Tj T*
+([page 2]) Tj T*
+() Tj T*
+(Date        Time      Narration                                               Ref No         Debit         Credit        Balance) Tj T*
+(07-11-2026  10:07:41  UPI/DR/631104582217/SHREE GANESH TRA/NGCB/XXXX7310      631104582217   50,000.00     -             4,51,953.50) Tj T*
+(07-11-2026  12:57:38  UPI/DR/631112907764/SHREE GANESH TRA/NGCB/XXXX7310      631112907764   2,50,000.00   -             2,01,953.50) Tj T*
+(08-11-2026  10:05:00  UPI/DR/631210050018/RAHUL SETHI/ORBK/XXXX5520           631210050018   1,500.00      -             2,00,453.50) Tj T*
+() Tj T*
+(Closing balance: 2,00,453.50) Tj T*
+ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000195 00000 n 
+0000000331 00000 n 
+0000000457 00000 n 
+0000001547 00000 n 
+0000001673 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /Info 4 0 R >>
+startxref
+2452
+%%EOF

@@ -1,0 +1,39 @@
+# Impossible timestamp ordering.
+family: ordering
+rules:
+  - id: ORD-001
+    check: append_only_order
+    params:
+      extractors: [dvr_log]
+    status: CONFLICT
+    severity: medium
+    confidence: 0.85
+    title: "Log row earlier than the row written before it"
+    detail: >
+      {b_loc} ({b_raw}) is at least {min_gap_s} s earlier than the preceding row {a_loc}
+      ({a_raw}) in an append-only log. A recorder clock reset or an edited log can cause this.
+
+  - id: ORD-002
+    check: copy_before_capture
+    params:
+      via: mtime
+    status: CONFLICT
+    severity: high
+    confidence: 0.85
+    title: "File {photo} written to the handset before the photo was taken"
+    detail: >
+      The handset file listing ({c_loc}, {c_raw}) shows the file at least {min_gap_s} s before
+      its EXIF capture time ({p_loc}, {p_raw}), after correcting both clocks. A file cannot
+      exist before it was captured: check for an EXIF date that was rewritten.
+
+  - id: ORD-003
+    check: copy_before_capture
+    params:
+      via: attachment
+    status: CONFLICT
+    severity: high
+    confidence: 0.85
+    title: "Photo {photo} sent on WhatsApp before it was taken"
+    detail: >
+      WhatsApp attachment at {c_loc} ({c_raw}) is at least {min_gap_s} s before the photo's
+      EXIF capture time ({p_loc}, {p_raw}), after correcting both clocks.
